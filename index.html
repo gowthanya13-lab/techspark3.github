@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuickFix Mobiles offers everyday mobile phone repairs. Visit us for same-day service.">
+  <title>QuickFix Mobiles | Same-day phone repairs</title>
+  <style>
+    /* EDIT ZONE 1: COLOURS AND FONTS */
+    :root {
+      --main-color: #1E3A8A;
+      --background-color: #F1F5F9;
+      --accent-color: #C2410C;
+      --text-color: #1F2937;
+      --heading-font: "Trebuchet MS", sans-serif;
+      --body-font: Verdana, sans-serif;
+      --corner: 12px;
+
+      /* EDIT ZONE 2: ANIMATION */
+      --fade-time: 0.8s;
+      --fade-distance: 40px;
+      --hover-time: 0.3s;
+      --hover-lift: -8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text-color);
+      background: var(--background-color);
+      font-family: var(--body-font);
+      line-height: 1.65;
+    }
+    h1, h2, h3 { color: var(--main-color); font-family: var(--heading-font); line-height: 1.2; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1rem; }
+    p { margin-top: 0; }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
+    .section { padding: 5rem 0; }
+    .section-intro { max-width: 650px; margin-bottom: 2rem; }
+    .eyebrow { color: var(--accent-color); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
+    .button {
+      display: inline-block;
+      padding: .85rem 1.25rem;
+      border: 2px solid var(--accent-color);
+      border-radius: var(--corner);
+      background: var(--accent-color);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform var(--hover-time), background var(--hover-time);
+    }
+    .button:hover { transform: translateY(-3px); background: var(--main-color); border-color: var(--main-color); }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff; box-shadow: 0 2px 14px rgba(31, 41, 55, .08);
+    }
+    .nav-wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: var(--main-color); font: 700 1.25rem var(--heading-font); text-decoration: none; }
+    .brand span { color: var(--accent-color); }
+    .menu { display: flex; align-items: center; gap: 1.2rem; }
+    .menu a { text-decoration: none; font-size: .9rem; font-weight: 700; }
+    .menu a:hover { color: var(--accent-color); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--main-color); background: #fff;
+      color: var(--main-color); border-radius: var(--corner); padding: .5rem .7rem;
+      font: 700 1rem var(--body-font); cursor: pointer;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      color: #fff;
+      background: linear-gradient(120deg, var(--main-color), #2563EB);
+      padding: 6rem 0;
+      overflow: hidden;
+    }
+    .hero h1 { color: #fff; max-width: 760px; }
+    .hero p { max-width: 620px; font-size: 1.1rem; color: #E2E8F0; }
+    .hero .eyebrow { color: #FED7AA; }
+    .hero-emoji { font-size: clamp(4rem, 10vw, 7rem); margin-top: 1.5rem; }
+
+    /* ABOUT SECTION */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+    .about-note { background: #fff; border-radius: var(--corner); padding: 2rem; border-left: 5px solid var(--accent-color); }
+    .about-note strong { color: var(--main-color); }
+
+    /* SERVICES SECTION */
+    .services-section { background: #fff; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .service-card {
+      background: var(--background-color); border-radius: var(--corner);
+      padding: 1.5rem; border: 1px solid #E2E8F0;
+      transition: transform var(--hover-time), box-shadow var(--hover-time);
+    }
+    .service-card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 12px 24px rgba(31, 41, 55, .12); }
+    .service-icon { font-size: 2rem; }
+    .service-card h3 { font-size: 1.1rem; margin: .7rem 0 .4rem; }
+    .price { color: var(--accent-color); font-size: 1.2rem; font-weight: 700; margin: .5rem 0 0; }
+
+    /* OPENING HOURS SECTION */
+    .hours-panel {
+      background: var(--main-color); color: #fff; border-radius: var(--corner);
+      padding: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .hours-panel h2 { color: #fff; }
+    .status { display: inline-block; padding: .5rem .9rem; border-radius: 999px; background: #DCFCE7; color: #166534; font-weight: 700; }
+    .status.closed { background: #FEE2E2; color: #991B1B; }
+
+    /* FAQ SECTION */
+    .faq-section { background: #fff; }
+    .faq-list { max-width: 800px; }
+    .faq-item { border-bottom: 1px solid #CBD5E1; }
+    .faq-question {
+      width: 100%; padding: 1.2rem 0; border: 0; background: transparent;
+      display: flex; justify-content: space-between; gap: 1rem; text-align: left;
+      color: var(--main-color); font: 700 1rem var(--heading-font); cursor: pointer;
+    }
+    .faq-answer { padding: 0 0 1rem; }
+    .faq-answer[hidden] { display: none; }
+
+    /* CONTACT SECTION */
+    .contact-box { background: #fff; padding: 2rem; border-radius: var(--corner); }
+    .contact-box p:last-child { margin-bottom: 0; }
+
+    /* FOOTER SECTION */
+    footer { background: #172554; color: #E2E8F0; padding: 1.5rem 0; text-align: center; font-size: .9rem; }
+    footer p { margin: 0; }
+
+    /* SCROLL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time) ease, transform var(--fade-time) ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu { gap: .7rem; }
+      .menu a { font-size: .82rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-wrap { min-height: 64px; flex-wrap: wrap; padding: .7rem 0; }
+      .menu-toggle { display: inline-block; }
+      .menu { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 1rem; }
+      .menu.open { display: flex; }
+      .menu a { font-size: .95rem; }
+      .section { padding: 3.5rem 0; }
+      .hero { padding: 4.5rem 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .hours-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="QuickFix Mobiles home">QuickFix <span>Mobiles</span> 📱</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
+      <nav class="menu" id="mainMenu" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container reveal">
+        <p class="eyebrow">Friendly mobile repair shop</p>
+        <h1>Your phone, fixed the same day</h1>
+        <p>Get your phone back in action with straightforward repair services. Visit QuickFix Mobiles and let’s get it working again.</p>
+        <a class="button" href="#services">See Our Services</a>
+        <div class="hero-emoji" aria-hidden="true">📱 🛠️ ✨</div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container about-grid reveal">
+        <div>
+          <p class="eyebrow">About QuickFix</p>
+          <h2>A simple stop for phone repairs</h2>
+          <p>QuickFix Mobiles is an imaginary neighbourhood mobile repair shop created to make common repair options and prices easy to find.</p>
+          <p>Whether you’re a student or part of a family nearby, check the services below and visit during our opening hours.</p>
+        </div>
+        <aside class="about-note">
+          <div class="service-icon" aria-hidden="true">🤝</div>
+          <p><strong>Clear services. Simple pricing.</strong></p>
+          <p>Browse the listed repair options before you visit.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section services-section" id="services">
+      <div class="container reveal">
+        <div class="section-intro">
+          <p class="eyebrow">What we can help with</p>
+          <h2>Our Services</h2>
+          <p>Explore our listed mobile repair services and prices.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">📱</div>
+            <h3>Screen replacement</h3>
+            <p>Replace a damaged or cracked phone screen.</p>
+            <p class="price">Rs. 1500</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🔋</div>
+            <h3>Battery change</h3>
+            <p>Change a battery that no longer holds charge well.</p>
+            <p class="price">Rs. 800</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🔌</div>
+            <h3>Charging port repair</h3>
+            <p>Get help with a loose or faulty charging port.</p>
+            <p class="price">Rs. 500</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">💻</div>
+            <h3>Software update</h3>
+            <p>Update your phone software.</p>
+            <p class="price">Rs. 300</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENING HOURS SECTION -->
+    <section class="section" id="hours">
+      <div class="container reveal">
+        <div class="hours-panel">
+          <div>
+            <p class="eyebrow">Come by any day</p>
+            <h2>Opening Hours</h2>
+            <p>Every day · 10:00 AM – 8:00 PM</p>
+          </div>
+          <div>
+            <span class="status" id="shopStatus" role="status" aria-live="polite">Checking status…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section faq-section" id="faqs">
+      <div class="container reveal">
+        <div class="section-intro">
+          <p class="eyebrow">A few helpful answers</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+              What time are you open? <span aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer" id="faq1" hidden>
+              We are open every day from 10:00 AM to 8:00 PM.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq2">
+              How much does a screen replacement cost? <span aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer" id="faq2" hidden>
+              The listed price for a screen replacement is Rs. 1500.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq3">
+              Do you offer software updates? <span aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer" id="faq3" hidden>
+              Yes. A software update is listed at Rs. 300.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+      <div class="container reveal">
+        <div class="section-intro">
+          <p class="eyebrow">Visit the shop</p>
+          <h2>Contact & Location</h2>
+        </div>
+        <div class="contact-box">
+          <p>📍 <strong>Shop address:</strong> Add details here</p>
+          <p>📞 <strong>Phone:</strong> Add details here</p>
+          <p>🕒 <strong>Hours:</strong> Every day, 10:00 AM – 8:00 PM</p>
+          <p>We look forward to seeing you!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> QuickFix Mobiles. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // EDIT ZONE 3: SETTINGS
+    const FADE_START = 0.2;
+    const OPEN_HOUR = 10;
+    const CLOSE_HOUR = 20;
+
+    // Mobile navigation menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mainMenu = document.getElementById("mainMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Show the shop's current open/closed status using the visitor's local time
+    function updateShopStatus() {
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const opensAt = OPEN_HOUR * 60;
+      const closesAt = CLOSE_HOUR * 60;
+      const isOpen = currentMinutes >= opensAt && currentMinutes < closesAt;
+      const status = document.getElementById("shopStatus");
+
+      status.textContent = isOpen ? "● Open now" : "● Closed";
+      status.classList.toggle("closed", !isOpen);
+    }
+
+    updateShopStatus();
+    setInterval(updateShopStatus, 60000);
+
+    // Reveal sections as they enter the viewport
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: FADE_START });
+
+      revealElements.forEach((element) => observer.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("visible"));
+    }
+
+    // FAQ accordion: open or close an answer when its question is clicked
+    document.querySelectorAll(".faq-question").forEach((button) => {
+      button.addEventListener("click", () => {
+        const answer = document.getElementById(button.getAttribute("aria-controls"));
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        answer.hidden = isExpanded;
+        button.querySelector("span").textContent = isExpanded ? "＋" : "−";
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
